@@ -1,0 +1,10 @@
+description: The specified resource was not found
+content:
+  application/json:
+    schema:
+      $ref: '../schemas/Error.yaml'
+    example:
+      code: 404
+      message: "Resource not found"
+      details: "The requested resource could not be found on the server"
+      timestamp: "2023-01-01T00:00:00Z"

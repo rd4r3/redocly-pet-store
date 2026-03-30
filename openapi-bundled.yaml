@@ -1,0 +1,134 @@
+openapi: 3.0.3
+info:
+  title: Pet Store API
+  description: A sample API for managing pets and users
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+    description: Production server
+  - url: http://localhost:8080/v1
+    description: Development server
+components:
+  schemas:
+    Pet:
+      type: object
+      required:
+        - id
+        - name
+        - status
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: Fluffy
+        category:
+          type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+              example: 1
+            name:
+              type: string
+              example: Cat
+        photoUrls:
+          type: array
+          items:
+            type: string
+            format: uri
+            example: https://example.com/fluffy.jpg
+        tags:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                format: int64
+                example: 1
+              name:
+                type: string
+                example: cute
+        status:
+          type: string
+          description: pet status in the store
+          enum:
+            - available
+            - pending
+            - sold
+          example: available
+    User:
+      type: object
+      required:
+        - id
+        - username
+        - email
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        username:
+          type: string
+          example: johndoe
+        firstName:
+          type: string
+          example: John
+        lastName:
+          type: string
+          example: Doe
+        email:
+          type: string
+          format: email
+          example: john.doe@example.com
+        password:
+          type: string
+          format: password
+          example: securepassword123
+        phone:
+          type: string
+          example: 123-456-7890
+        userStatus:
+          type: integer
+          description: User status
+          format: int32
+          example: 1
+          enum:
+            - 0
+            - 1
+            - 2
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+          example: 404
+        message:
+          type: string
+          example: Resource not found
+        details:
+          type: string
+          example: The requested resource could not be found on the server
+        timestamp:
+          type: string
+          format: date-time
+          example: '2023-01-01T00:00:00Z'
+  responses:
+    NotFound:
+      description: The specified resource was not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: 404
+            message: Resource not found
+            details: The requested resource could not be found on the server
+            timestamp: '2023-01-01T00:00:00Z'

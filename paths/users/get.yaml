@@ -1,0 +1,59 @@
+get:
+  tags:
+    - users
+  summary: Get all users
+  description: Returns a list of all registered users
+  operationId: getUsers
+  parameters:
+    - name: status
+      in: query
+      description: Filter users by status
+      required: false
+      schema:
+        type: integer
+        enum:
+          - 0
+          - 1
+          - 2
+      example: 1
+    - name: limit
+      in: query
+      description: Maximum number of users to return
+      required: false
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 50
+        default: 10
+      example: 5
+  responses:
+    '200':
+      description: A list of users
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../../components/schemas/User.yaml'
+          example:
+            - id: 1
+              username: "johndoe"
+              firstName: "John"
+              lastName: "Doe"
+              email: "john.doe@example.com"
+              userStatus: 1
+            - id: 2
+              username: "janedoe"
+              firstName: "Jane"
+              lastName: "Doe"
+              email: "jane.doe@example.com"
+              userStatus: 1
+    '400':
+      description: Invalid status value
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/Error.yaml'
+    '404':
+      $ref: '../../components/responses/NotFound.yaml'

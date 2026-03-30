@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: Pet Store API
+  description: A sample API for managing pets and users
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+    description: Production server
+  - url: http://localhost:8080/v1
+    description: Development server
+paths:
+  /pets:
+    $ref: './paths/pets/get.yaml'
+  /users:
+    $ref: './paths/users/get.yaml'
+components:
+  schemas:
+    Pet:
+      $ref: './components/schemas/Pet.yaml'
+    User:
+      $ref: './components/schemas/User.yaml'
+    Error:
+      $ref: './components/schemas/Error.yaml'
+  responses:
+    NotFound:
+      $ref: './components/responses/NotFound.yaml'
